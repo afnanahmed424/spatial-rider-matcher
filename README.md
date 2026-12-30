@@ -22,6 +22,7 @@ Spatial Delivery Rider & Geofence Matcher
 Sample geohash for order at (250, 750): f00000
 
 Correctness test: PASS
+Edge-case test: PASS
 
 Benchmark: nearest 5 free riders within radius 90
 Riders	Brute ms	Brute QPS	Quadtree ms	Quadtree QPS

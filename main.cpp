@@ -221,7 +221,23 @@ int main() {
         vector<int> b = testTree.nearIds(o.x, o.y, 90, 5);
         if (a != b) ok = false;
     }
-    cout << "Correctness test: " << (ok ? "PASS" : "FAIL") << "\n\n";
+    cout << "Correctness test: " << (ok ? "PASS" : "FAIL") << "\n";
+
+    // Busy rider excluded, rider exactly on the radius included, one just outside excluded.
+    vector<Rider> edgeRiders = {
+        {0, 103, 104, true},
+        {1, 101, 100, false},
+        {2, 190, 100, true},
+        {3, 191, 100, true},
+        {4, 106, 108, true}
+    };
+    QuadTree edgeTree(&edgeRiders);
+    for (int i = 0; i < (int)edgeRiders.size(); i++) edgeTree.add(i);
+    vector<int> edgeExpected = {0, 4, 2};
+    bool edgeOk = bruteNear(edgeRiders, 100, 100, 90, 5) == edgeExpected
+               && edgeTree.nearIds(100, 100, 90, 5) == edgeExpected;
+    cout << "Edge-case test: " << (edgeOk ? "PASS" : "FAIL") << "\n\n";
+    if (!ok || !edgeOk) return 1;
 
     int sizes[3] = {100, 10000, 100000};
     int queries = 200;
